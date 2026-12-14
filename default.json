@@ -20,6 +20,15 @@
             "allowedVersions": "!/^7\\.0\\./"
         },
         {
+            // TypeScript 7.1 is not supported by typescript-eslint yet. Drop
+            // this rule once it is.
+            "description": "Ignore TypeScript 7.1.x",
+            "matchPackageNames": [
+                "typescript"
+            ],
+            "allowedVersions": "!/^7\\.1\\./"
+        },
+        {
             "description": "Only allow major updates for Node.js",
             "matchDepNames": [
                 "@types/node",
@@ -32,7 +41,7 @@
             "enabled": false
         },
         {
-            "description": "Allow major updates for Node.js after 2 years",
+            "description": "Allow major updates for Node.js after 35 months",
             // We need to use "depName" instead of "packageName" if we want to
             // match the "node" update in GitHub Actions.
             // See https://github.com/renovatebot/renovate/blob/8510638513ed4b515688f249b9eca2a6c0336075/lib/modules/manager/github-actions/extract.ts#L253-L254
@@ -43,7 +52,7 @@
             "matchUpdateTypes": [
                 "major"
             ],
-            "minimumReleaseAge": "2 years"
+            "minimumReleaseAge": "35 months"
         },
         {
             "description": "Group non-major updates (patch, minor, digest) into a single PR",
